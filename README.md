@@ -1,40 +1,48 @@
-# Frontend - Progressive Web App
+# Shared PWA — Frontend
 
-Aplicación frontend desarrollada como **Progressive Web App (PWA)**, preparada para ofrecer una experiencia similar a una app nativa en dispositivos web, incluyendo soporte para **notificaciones push**.
+**Installable Progressive Web App** with role-based dashboards and **Web Push notifications**:
+admins send notifications to selected users, and users receive them even with the app closed.
 
-## Descripción
+**Live demo:** [shared-pwa-frontend.vercel.app](https://shared-pwa-frontend.vercel.app) ·
+Backend: [shared-pwa-backend](https://github.com/music1991/shared-pwa-backend)
 
-Este proyecto corresponde a la capa frontend de la aplicación. Su objetivo principal es permitir la interacción del usuario desde una interfaz web moderna, responsive e instalable, incorporando funcionalidades propias de una PWA como:
+## Features
 
-- Instalación en dispositivos compatibles
-- Funcionamiento optimizado en entorno web móvil
-- Soporte para notificaciones push
-- Experiencia de usuario fluida y accesible
+- Installable PWA (web manifest, service worker and custom install prompt)
+- Push notifications: permission request, subscription and delivery through the service worker
+- JWT login with protected routes and **role guards** (admin / employee / user)
+- Admin panel to compose notifications and pick recipients
+- Notification inbox for each user, with read status
+- Responsive layout: sidebar on desktop, bottom navigation on mobile
 
-## Funcionalidades principales
+## Tech stack
 
-- Interfaz de usuario para la aplicación
-- Registro y manejo de notificaciones push
-- Configuración como Progressive Web App
-- Integración con servicios/backend para el envío y recepción de datos
+React 19, TypeScript, Vite, React Router, Axios, Service Workers, Push API, React Compiler.
 
-## Tecnologías utilizadas
+## Architecture
 
-- Framework/library frontend: React | JWT
-- JavaScript / TypeScript
-- HTML / CSS
-- Service Workers
-- Web Push Notifications
+Feature-based structure: each feature owns its API calls, services, hooks, components and pages.
 
-## Requisitos
+```
+app/        # layouts, providers and router
+features/
+├── auth/           # login, auth context, protected route and role guard
+├── dashboard/      # header, sidebar, bottom nav, install card
+├── notifications/  # push subscription, send form, user selector, inbox
+├── panel/
+└── users/
+shared/     # UI components, axios instance, constants and PWA / push utilities
+public/     # manifest.webmanifest and sw.js (service worker)
+```
 
-Antes de ejecutar el proyecto, asegúrate de tener instalado:
+## Getting started
 
-- Node.js
-- npm o yarn
+Requirements: Node.js 20+ and the [backend](https://github.com/music1991/shared-pwa-backend) running.
 
-## Instalación
+```bash
+npm install
+echo "VITE_URL_BASE=http://localhost:3000/api" > .env.development.local
+npm run dev
+```
 
--Clonar el repositorio.
--npm install.
--Levantar proyecto con npm run dev.
+Push notifications require HTTPS (or `localhost`) and a browser that supports the Push API.
